@@ -1,0 +1,91 @@
+# Security Log Analysis - Configuration File
+# Modify these settings to tune the analysis engine
+
+# Correlation Settings
+correlation:
+  time_window_minutes: 30          # Events within this time can be related
+  min_chain_events: 3              # Minimum events to form a chain
+  confidence_threshold: 0.7        # Minimum confidence for high-confidence chains
+  max_chain_size: 150              # Maximum events per chain (prevents mega-chains)
+  chain_time_gap_minutes: 45       # Break chains if gap exceeds this
+
+# Detection Thresholds
+detection:
+  failed_login_threshold: 3        # Failed logins to flag as suspicious
+  port_scan_threshold: 10          # Denied connections to flag as port scan
+  c2_beacon_threshold: 5           # Repeated connections to flag as C2
+  large_transfer_mb: 10            # Data transfer size for exfiltration detection
+  
+# Legitimate Services (IPs that should NOT be flagged)
+whitelist:
+  ips:
+    - "8.8.8.8"              # Google DNS
+    - "8.8.4.4"              # Google DNS
+    - "1.1.1.1"              # Cloudflare DNS
+    - "1.0.0.1"              # Cloudflare DNS
+    - "52.96.0.0"            # Microsoft
+    - "13.107.4.50"          # Microsoft
+    - "203.0.113.50"         # Example legitimate external
+    - "198.51.100.25"        # Example legitimate external
+    - "192.0.2.100"          # Example legitimate external
+  
+  domains:
+    - "google.com"
+    - "microsoft.com"
+    - "office365.com"
+    - "github.com"
+    - "stackoverflow.com"
+    - "aws.amazon.com"
+    - "azure.microsoft.com"
+    - "docs.microsoft.com"
+    - "update.microsoft.com"
+    - "windowsupdate.com"
+
+# Known Malicious Indicators (can be updated with threat intel)
+blacklist:
+  ips:
+    - "185.220.101.42"       # Known APT29 IP
+  
+  domains:
+    - "update-service.net"
+    - "api-cdn.com"
+    - "cloud-storage-sync.com"
+    - "onedrive-share-doc.com"
+
+# Internal Network Definitions
+network:
+  internal_ranges:
+    - "10.0.0.0/8"
+    - "172.16.0.0/12"
+    - "192.168.0.0/16"
+    - "127.0.0.0/8"
+
+# Performance Settings
+performance:
+  batch_size: 10000            # Process logs in batches
+  max_events_in_memory: 50000  # Maximum events before disk caching
+  enable_caching: true         # Cache parsed events
+  cache_ttl_hours: 24          # Cache expiration time
+
+# Logging
+logging:
+  level: "INFO"                # DEBUG, INFO, WARNING, ERROR
+  file: "logs/analysis.log"
+  max_size_mb: 100
+  backup_count: 5
+
+# Upload Limits
+upload:
+  max_file_size_mb: 100
+  allowed_extensions:
+    - ".log"
+    - ".json"
+    - ".csv"
+  scan_timeout_seconds: 300
+
+# Export Settings
+export:
+  formats:
+    - "json"
+    - "csv"
+  include_raw_events: false    # Include all raw event data in exports

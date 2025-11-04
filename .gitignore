@@ -1,0 +1,92 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Streamlit
+.streamlit/
+
+# Cache
+.cache/
+*.cache
+
+# Logs
+*.log
+logs/
+security_logs/
+*.json.bak
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Generated/Output files
+event_chains.json
+attack_report_*.html
+normalized_events.json
+ransomware_*.json
+ransomware_*.log
+ransomware_*.csv
+
+# Documentation (keeping only README.md)
+CHECKLIST.md
+CONFIG_GUIDE.md
+CUSTOM_RULES_GUIDE.md
+DEMO_CHEAT_SHEET.md
+DEMO_READY_GUIDE.md
+DETECTION_RULES.md
+IMPLEMENTATION_SUMMARY.md
+QUICK_START.md
+RULES_REFERENCE.md
+FEATURE_SUMMARY.md
+UPLOAD_FEATURE_GUIDE.md
+
+# Backup files
+*_backup.py
+dashboard_backup.py
+
+# Test/demo data
+data/
+models/
+reports/
+visualizations/
+assets/
+
+# Standalone scripts (not core functionality)
+blend_logs_with_normal_traffic.py
+convert_ransomware_logs.py
+generate_apt29_attack.py
+generate_ransomware_attack.py
+log_generator.py

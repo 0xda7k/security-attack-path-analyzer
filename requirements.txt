@@ -1,0 +1,22 @@
+# Core dependencies
+streamlit>=1.50.0
+pandas>=2.0.0
+plotly>=5.18.0
+networkx>=3.2
+python-dateutil>=2.8.0
+
+# Configuration management
+PyYAML>=6.0
+
+# File validation
+python-magic>=0.4.27
+python-magic-bin>=0.4.14; platform_system=='Windows'
+
+# Data processing
+numpy>=1.24.0
+
+# Export formats
+openpyxl>=3.1.0  # For Excel export
+
+# Logging
+coloredlogs>=15.0  # Optional: colored console logs
